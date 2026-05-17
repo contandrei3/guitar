@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fretboard Trainer — learn the guitar fretboard</title>
+  <link rel="stylesheet" href="./css/theme.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/fretboard.css" />
+  <script>
+    // Apply saved theme before render to avoid flash.
+    (function () {
+      var t = localStorage.getItem('guitar.theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <header data-site-header></header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Learn every note on the fretboard, up to fret 12.</h1>
+      <p>
+        A focused trainer for guitarists who can play but can't name the notes under their fingers.
+        Short daily drills that adapt to your weak spots, plus diagrams and tips so you understand
+        <em>why</em> the fretboard works the way it does — not just memorize it by brute force.
+      </p>
+      <div class="btn-row" style="margin-top:1.1rem">
+        <a class="btn" href="./exercises/identify.html">Start a 5-minute warm-up</a>
+        <a class="btn secondary" href="./courses.html">Browse courses</a>
+      </div>
+    </section>
+
+    <section class="card-row">
+      <div class="card">
+        <div class="stat-label">Total answered</div>
+        <div class="stat" data-stat="total">—</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">Accuracy</div>
+        <div class="stat" data-stat="accuracy">—</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">Daily streak</div>
+        <div class="stat" data-stat="streak">—</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">Best streak</div>
+        <div class="stat" data-stat="best">—</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Suggested path</h2>
+      <ol class="tips">
+        <li>Read the <a href="./courses/basics.html">basics</a> once — it explains semitones, octaves, and why fret 12 is the magic anchor.</li>
+        <li>Pick <strong>one</strong> string. Start with low E or A. Do the lesson page for it.</li>
+        <li>Run <a href="./exercises/find-all.html">Find all notes</a> filtered to that string, naturals only.</li>
+        <li>Run <a href="./exercises/identify.html">Identify the fret</a> filtered to that string.</li>
+        <li>Add the next string. Use the warm-up daily so weak spots get drilled automatically.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Weak spots to focus on next</h2>
+      <div class="card" data-weak-spots>
+        <p class="muted">Answer some questions in <a href="./exercises/identify.html">Identify the fret</a> and this list will fill with the frets you miss most.</p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { mountHeader } from './js/components/header.js';
+    import { initTheme } from './js/components/theme.js';
+    import { getProgress, worstCells } from './js/components/progress.js';
+
+    initTheme();
+    mountHeader('index.html');
+
+    const p = getProgress();
+    document.querySelector('[data-stat="total"]').textContent = p.identify.totalAnswered + p.findAll.totalAnswered;
+    const total = p.identify.totalAnswered;
+    document.querySelector('[data-stat="accuracy"]').textContent =
+      total ? Math.round((p.identify.totalCorrect / total) * 100) + '%' : '—';
+    document.querySelector('[data-stat="streak"]').textContent = (p.streak.currentDays || 0) + 'd';
+    document.querySelector('[data-stat="best"]').textContent = (p.streak.bestDays || 0) + 'd';
+
+    const w = worstCells(5);
+    if (w.length) {
+      const box = document.querySelector('[data-weak-spots]');
+      box.innerHTML = '';
+      const ul = document.createElement('ul');
+      ul.className = 'tips';
+      for (const c of w) {
+        const [str, fret] = c.key.split('-');
+        const stringName = { E2: 'Low E', A: 'A', D: 'D', G: 'G', B: 'B', E4: 'High E' }[str] || str;
+        const li = document.createElement('li');
+        li.innerHTML = `<strong>${stringName}</strong> string, fret <strong>${fret}</strong> — ${Math.round(c.acc*100)}% accuracy over ${c.total} tries`;
+        ul.appendChild(li);
+      }
+      box.appendChild(ul);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Identify the fret — Fretboard Trainer</title>
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/fretboard.css" />
+  <script>
+    (function(){var t=localStorage.getItem('guitar.theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();
+  </script>
+</head>
+<body>
+  <header data-site-header></header>
+
+  <main class="container">
+    <p class="muted"><a href="../exercises.html">← Exercises</a></p>
+    <h1>Identify the fret</h1>
+    <p class="muted">A random fret lights up. Name the note. Wrong answers and slow answers come back more often.</p>
+    <div data-app></div>
+  </main>
+
+  <script type="module">
+    import { mountHeader } from '../js/components/header.js';
+    import { initTheme } from '../js/components/theme.js';
+    import { mountIdentify } from '../js/exercises/identify.js';
+
+    initTheme();
+    mountHeader('exercises/identify.html');
+    mountIdentify(document.querySelector('[data-app]'));
+  </script>
+</body>
+</html>

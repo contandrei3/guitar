@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Find all notes — Fretboard Trainer</title>
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/fretboard.css" />
+  <script>
+    (function(){var t=localStorage.getItem('guitar.theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();
+  </script>
+</head>
+<body>
+  <header data-site-header></header>
+
+  <main class="container">
+    <p class="muted"><a href="../exercises.html">← Exercises</a></p>
+    <h1>Find all notes on a string</h1>
+    <p class="muted">You'll be asked to find every place a target note appears on one string between fret 0 and 12. Click each fret.</p>
+    <div data-app></div>
+  </main>
+
+  <script type="module">
+    import { mountHeader } from '../js/components/header.js';
+    import { initTheme } from '../js/components/theme.js';
+    import { mountFindAll } from '../js/exercises/findall.js';
+
+    initTheme();
+    mountHeader('exercises/find-all.html');
+    mountFindAll(document.querySelector('[data-app]'));
+  </script>
+</body>
+</html>

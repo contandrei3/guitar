@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Courses — Fretboard Trainer</title>
+  <link rel="stylesheet" href="./css/theme.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/fretboard.css" />
+  <script>
+    (function(){var t=localStorage.getItem('guitar.theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();
+  </script>
+</head>
+<body>
+  <header data-site-header></header>
+
+  <main class="container">
+    <h1>Courses</h1>
+    <p class="muted">Start with the basics. Then take one string at a time. Each lesson page ends with a one-click drill.</p>
+
+    <h2>Theory</h2>
+    <div class="course-grid">
+      <a class="card" href="./courses/basics.html" style="color:inherit">
+        <h3>The basics</h3>
+        <p class="muted">12 notes, tones &amp; semitones, octaves, and why fret 12 is the anchor.</p>
+      </a>
+    </div>
+
+    <h2>One string at a time</h2>
+    <div class="course-grid" data-string-cards></div>
+  </main>
+
+  <script type="module">
+    import { mountHeader } from './js/components/header.js';
+    import { initTheme } from './js/components/theme.js';
+    import { STRINGS } from './js/data/notes.js';
+    import { LESSONS } from './js/data/lessons.js';
+    import { masteryForString } from './js/components/progress.js';
+
+    initTheme();
+    mountHeader('courses.html');
+
+    const order = ['E2', 'A', 'D', 'G', 'B', 'E4'];
+    const grid = document.querySelector('[data-string-cards]');
+    for (const id of order) {
+      const lesson = LESSONS[id];
+      const s = STRINGS.find(s => s.id === id);
+      const m = masteryForString(id);
+      const card = document.createElement('a');
+      card.className = 'card';
+      card.style.color = 'inherit';
+      card.href = `./courses/string.html?string=${id}`;
+      card.innerHTML = `
+        <h3>${lesson.title}</h3>
+        <p class="muted">${lesson.mnemonic}</p>
+        <div class="stat-label" style="margin-top:.6rem">Mastery: ${m ? m + '%' : 'not yet measured'}</div>
+        <div class="mastery"><span style="width:${m}%"></span></div>
+      `;
+      grid.appendChild(card);
+    }
+  </script>
+</body>
+</html>

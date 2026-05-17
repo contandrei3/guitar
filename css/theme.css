@@ -1,0 +1,53 @@
+:root,
+:root[data-theme='light'] {
+  --bg: #f7f5f0;
+  --bg-elev: #ffffff;
+  --bg-sunken: #ede9e1;
+  --fg: #1a1a1a;
+  --fg-muted: #5a5a5a;
+  --fg-subtle: #888;
+  --border: #d8d2c4;
+  --accent: #b8541b;
+  --accent-fg: #ffffff;
+  --good: #2f8a3e;
+  --bad: #c53030;
+  --warn: #b07a13;
+  --lit: #f5c518;
+
+  --fb-board: #f3e7c8;
+  --fb-board-edge: #c9b48a;
+  --fb-fret: #9a9290;
+  --fb-nut: #2b2b2b;
+  --fb-string: #3a3a3a;
+  --fb-inlay: #b7a37a;
+  --fb-cell-hover: rgba(184, 84, 27, 0.12);
+
+  --shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.05);
+  --radius: 10px;
+}
+
+:root[data-theme='dark'] {
+  --bg: #161412;
+  --bg-elev: #1f1c1a;
+  --bg-sunken: #0f0d0c;
+  --fg: #ece7df;
+  --fg-muted: #aea79b;
+  --fg-subtle: #807a70;
+  --border: #2f2a26;
+  --accent: #e88a3f;
+  --accent-fg: #1a1a1a;
+  --good: #7ed28b;
+  --bad: #ef6f6f;
+  --warn: #e8c062;
+  --lit: #f5c518;
+
+  --fb-board: #3a2a17;
+  --fb-board-edge: #1c130a;
+  --fb-fret: #8e857a;
+  --fb-nut: #f1eadd;
+  --fb-string: #d4cdbf;
+  --fb-inlay: #d6c391;
+  --fb-cell-hover: rgba(232, 138, 63, 0.18);
+
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+}

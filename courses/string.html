@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>String lesson — Fretboard Trainer</title>
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/fretboard.css" />
+  <script>
+    (function(){var t=localStorage.getItem('guitar.theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();
+  </script>
+</head>
+<body>
+  <header data-site-header></header>
+
+  <main class="container lesson" data-lesson-root>
+    <p class="muted"><a href="../courses.html">← All courses</a></p>
+    <div data-lesson></div>
+  </main>
+
+  <script type="module">
+    import { mountHeader } from '../js/components/header.js';
+    import { initTheme } from '../js/components/theme.js';
+    import { createFretboard } from '../js/components/fretboard.js';
+    import { STRINGS, noteAt, NATURAL_NOTES, NOTES, MAX_FRET } from '../js/data/notes.js';
+    import { LESSONS } from '../js/data/lessons.js';
+
+    initTheme();
+
+    const params = new URLSearchParams(location.search);
+    const id = params.get('string') || 'E2';
+    const lesson = LESSONS[id];
+    const s = STRINGS.find(s => s.id === id);
+    if (!lesson || !s) {
+      document.querySelector('[data-lesson]').innerHTML = '<h1>Unknown string.</h1><p><a href="../courses.html">Back to courses</a></p>';
+    } else {
+      document.title = `${lesson.title} — Fretboard Trainer`;
+      mountHeader('courses/string.html');
+      render();
+    }
+
+    function render() {
+      const root = document.querySelector('[data-lesson]');
+
+      const landmarkRows = lesson.landmarks.map(l =>
+        `<tr><td><strong>${l.fret}</strong></td><td class="note-cell">${l.note}</td><td class="muted">${l.hint}</td></tr>`
+      ).join('');
+
+      const tips = lesson.tips.map(t => `<li>${t}</li>`).join('');
+
+      root.innerHTML = `
+        <h1>${lesson.title}</h1>
+        <p class="muted">Open string: <strong>${lesson.openNote}</strong>. Octave at fret 12 = ${lesson.openNote} again.</p>
+
+        <section>
+          <h2>Landmarks first</h2>
+          <p>These are the notes worth memorizing before anything else. Everything between them you can derive by counting semitones.</p>
+          <table class="landmark-table">
+            <thead><tr><th>Fret</th><th>Note</th><th>Why it matters</th></tr></thead>
+            <tbody>${landmarkRows}</tbody>
+          </table>
+          <p class="callout"><strong>Mnemonic:</strong> ${lesson.mnemonic}</p>
+        </section>
+
+        <section>
+          <h2>Visual: this string, natural notes only</h2>
+          <p class="muted">Notice the two semitone gaps where consecutive notes are only 1 fret apart — those are the spots to internalize first.</p>
+          <div class="fb-wrap" data-natural-fb></div>
+        </section>
+
+        <section>
+          <h2>Visual: every note, sharps included</h2>
+          <div class="fb-wrap" data-all-fb></div>
+        </section>
+
+        <section>
+          <h2>Tips</h2>
+          <ul class="tips">${tips}</ul>
+        </section>
+
+        <section>
+          <h2>Drill it</h2>
+          <p>Run these two exercises filtered to just this string. Aim for 90% accuracy under 3 seconds per answer.</p>
+          <div class="btn-row">
+            <a class="btn" href="../exercises/identify.html?strings=${id}">Identify the fret →</a>
+            <a class="btn secondary" href="../exercises/find-all.html?strings=${id}">Find all notes →</a>
+          </div>
+        </section>
+      `;
+
+      // Natural-only fretboard for this string.
+      const naturalMarkers = [];
+      for (let f = 0; f <= MAX_FRET; f++) {
+        const n = noteAt(id, f);
+        if (NATURAL_NOTES.includes(n)) {
+          naturalMarkers.push({ string: id, fret: f, label: n, state: 'hint' });
+        }
+      }
+      const fbNat = createFretboard({
+        strings: [id], markers: naturalMarkers,
+        showOpenNotes: true, showFretNumbers: true,
+      });
+      root.querySelector('[data-natural-fb]').appendChild(fbNat.el);
+
+      // All-notes fretboard for this string.
+      const allMarkers = [];
+      for (let f = 0; f <= MAX_FRET; f++) {
+        const n = noteAt(id, f);
+        allMarkers.push({
+          string: id, fret: f, label: n,
+          state: NATURAL_NOTES.includes(n) ? 'hint' : 'target',
+        });
+      }
+      const fbAll = createFretboard({
+        strings: [id], markers: allMarkers,
+        showOpenNotes: true, showFretNumbers: true,
+      });
+      root.querySelector('[data-all-fb]').appendChild(fbAll.el);
+    }
+  </script>
+</body>
+</html>

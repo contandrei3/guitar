@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Exercises — Fretboard Trainer</title>
+  <link rel="stylesheet" href="./css/theme.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/fretboard.css" />
+  <script>
+    (function(){var t=localStorage.getItem('guitar.theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();
+  </script>
+</head>
+<body>
+  <header data-site-header></header>
+
+  <main class="container">
+    <h1>Exercises</h1>
+    <p class="muted">Two complementary drills. Do both — they reinforce different mental paths.</p>
+
+    <div class="card-row">
+      <a class="card" href="./exercises/identify.html" style="color:inherit">
+        <h3>Identify the lit fret</h3>
+        <p class="muted">A random fret lights up. Name the note. Configurable: strings, fret range, multiple-choice or type-in, timed mode.</p>
+        <p><span class="pill">Adaptive</span> &nbsp; <span class="pill">Timed mode</span></p>
+      </a>
+      <a class="card" href="./exercises/find-all.html" style="color:inherit">
+        <h3>Find all notes on a string</h3>
+        <p class="muted">"Find every C on the A string." Click every fret 0–12 where that note appears.</p>
+        <p><span class="pill">Visual recall</span></p>
+      </a>
+    </div>
+
+    <h2>Settings &amp; data</h2>
+    <p class="muted">Settings carry across both exercises. They're saved locally on this device.</p>
+    <p>
+      <button class="btn secondary" data-reset>Reset all progress</button>
+    </p>
+  </main>
+
+  <script type="module">
+    import { mountHeader } from './js/components/header.js';
+    import { initTheme } from './js/components/theme.js';
+    import { resetProgress } from './js/components/progress.js';
+
+    initTheme();
+    mountHeader('exercises.html');
+
+    document.querySelector('[data-reset]').addEventListener('click', () => {
+      if (confirm('Reset all stats and settings? This cannot be undone.')) {
+        resetProgress();
+        location.reload();
+      }
+    });
+  </script>
+</body>
+</html>

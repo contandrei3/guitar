@@ -1,0 +1,53 @@
+.fretboard { font-family: inherit; }
+
+.fb-board {
+  fill: var(--fb-board);
+  stroke: var(--fb-board-edge);
+  stroke-width: 2;
+  rx: 4;
+}
+.fb-fret { stroke: var(--fb-fret); stroke-width: 1.5; }
+.fb-nut  { fill: var(--fb-nut); }
+.fb-string { stroke: var(--fb-string); }
+.fb-inlay { fill: var(--fb-inlay); opacity: .9; }
+
+.fb-open-label {
+  font-size: 14px;
+  font-weight: 700;
+  fill: var(--fg);
+}
+.fb-open-sub {
+  font-size: 9px;
+  fill: var(--fg-muted);
+}
+.fb-fret-num {
+  font-size: 11px;
+  fill: var(--fg-muted);
+}
+
+/* Cells */
+.fb-cell { cursor: default; outline: none; }
+.fb-hit { fill: transparent; }
+.fb-cell:focus .fb-hit {
+  fill: var(--fb-cell-hover);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  rx: 4;
+}
+.fb-cell[tabindex='0'] { cursor: pointer; }
+.fb-cell[tabindex='0']:hover .fb-hit { fill: var(--fb-cell-hover); }
+
+/* Markers */
+.fb-marker { stroke: rgba(0,0,0,.25); stroke-width: 1; pointer-events: none; }
+.fb-marker-hint    { fill: var(--accent); opacity: .85; }
+.fb-marker-target  { fill: var(--accent); }
+.fb-marker-lit     { fill: var(--lit); stroke: rgba(0,0,0,.5); }
+.fb-marker-correct { fill: var(--good); }
+.fb-marker-wrong   { fill: var(--bad); }
+
+.fb-marker-label {
+  font-size: 12px;
+  font-weight: 700;
+  fill: #fff;
+  pointer-events: none;
+}

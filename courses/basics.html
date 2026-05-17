@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The basics — Fretboard Trainer</title>
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/fretboard.css" />
+  <script>
+    (function(){var t=localStorage.getItem('guitar.theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();
+  </script>
+</head>
+<body>
+  <header data-site-header></header>
+
+  <main class="container lesson">
+    <p class="muted"><a href="../courses.html">← All courses</a></p>
+    <h1>The basics</h1>
+    <p class="muted">Read this once. Come back when something in a lesson stops making sense.</p>
+
+    <section>
+      <h2>1. The 12 notes</h2>
+      <p>Western music uses 12 notes that repeat forever:</p>
+      <p style="font-size:1.25rem;letter-spacing:.05em">
+        <strong>A — A♯ — B — C — C♯ — D — D♯ — E — F — F♯ — G — G♯</strong> &nbsp;→ back to A.
+      </p>
+      <p>Seven of these are <strong>natural</strong> (A B C D E F G) and five are <strong>sharps</strong> (the # ones). After G♯ the sequence wraps around.</p>
+      <div class="callout">
+        <strong>Burn this in:</strong> there is no B♯ and no E♯. The pair B→C and the pair E→F are stuck together — only a semitone apart, with nothing between them.
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Tone vs semitone</h2>
+      <p>A <strong>semitone</strong> is the smallest step in this system. A <strong>tone</strong> (whole step) is two semitones.</p>
+      <ul class="tips">
+        <li>On guitar, <strong>1 fret = 1 semitone</strong>.</li>
+        <li><strong>2 frets = 1 tone.</strong></li>
+        <li>Most natural notes are 1 tone (2 frets) apart, EXCEPT B→C and E→F which are 1 semitone (1 fret) apart.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. The whole fretboard, frets 0–12</h2>
+      <p>This is what you're going to memorize. Notice how every string at fret 12 has the same note as the open string — that's the octave anchor.</p>
+      <div class="fb-wrap" data-full-fb></div>
+    </section>
+
+    <section>
+      <h2>4. Why fret 12 is special</h2>
+      <p>An octave is 12 semitones, which means 12 frets on the same string. So fret 12 is always the open-string note repeated, one octave higher. Beyond fret 12, the whole pattern repeats: fret 13 = fret 1, fret 14 = fret 2, and so on. <strong>That's why this trainer caps at fret 12 — once you know it, you know the whole neck.</strong></p>
+    </section>
+
+    <section>
+      <h2>5. Landmark frets</h2>
+      <p>Don't memorize all 13 frets in order. Memorize the <strong>anchors</strong>: the dot inlays on a guitar sit at frets 3, 5, 7, 9, and (double-dot) 12. Plus fret 0 (open). Those six anchors per string get you 80% of the way.</p>
+      <p>Between two anchors there are at most 2 frets to figure out, and you can do that by counting semitones.</p>
+    </section>
+
+    <section>
+      <h2>6. Octave shapes across strings</h2>
+      <p>The fastest way to find a note on a "hard" string is to find the same note on an "easy" string and use a shape:</p>
+      <ul class="tips">
+        <li><strong>+2 strings, +2 frets</strong>: works everywhere EXCEPT when you cross the G→B boundary. Example: A on low E fret 5 → A on D string fret 7.</li>
+        <li><strong>Crossing G→B: +2 strings, +3 frets.</strong> Example: A on D string fret 7 → A on B string fret 10.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>7. How to actually practice</h2>
+      <ol class="tips">
+        <li>Pick ONE string. Don't sprawl.</li>
+        <li>Open the lesson for it. Read the landmarks.</li>
+        <li>Do <a href="../exercises/find-all.html">Find all notes</a> on that string, naturals only, until it feels easy.</li>
+        <li>Switch to <a href="../exercises/identify.html">Identify the fret</a> filtered to that string. Aim for <strong>under 3 seconds per answer</strong>.</li>
+        <li>Move to the next string. The adaptive warm-up handles the rest — it'll feed you your weak spots automatically.</li>
+        <li>Say every note <strong>out loud</strong>. This roughly doubles retention.</li>
+        <li>Five focused minutes daily beats one hour weekly. Use the daily streak.</li>
+      </ol>
+    </section>
+
+    <p style="margin-top:2rem">
+      <a class="btn" href="./string.html?string=E2">Start with the Low E string →</a>
+    </p>
+  </main>
+
+  <script type="module">
+    import { mountHeader } from '../js/components/header.js';
+    import { initTheme } from '../js/components/theme.js';
+    import { createFretboard } from '../js/components/fretboard.js';
+    import { STRINGS, noteAt, NATURAL_NOTES } from '../js/data/notes.js';
+
+    initTheme();
+    mountHeader('courses/basics.html');
+
+    // Render the full fretboard with every NATURAL note labeled (clearer for a beginner).
+    const markers = [];
+    for (const s of STRINGS) {
+      for (let f = 0; f <= 12; f++) {
+        const n = noteAt(s.id, f);
+        if (NATURAL_NOTES.includes(n)) {
+          markers.push({ string: s.id, fret: f, label: n, state: 'hint' });
+        }
+      }
+    }
+    const fb = createFretboard({ markers, showOpenNotes: true, showFretNumbers: true });
+    document.querySelector('[data-full-fb]').appendChild(fb.el);
+  </script>
+</body>
+</html>
