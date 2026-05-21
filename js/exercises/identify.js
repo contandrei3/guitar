@@ -1,6 +1,6 @@
 // Identify-the-fret game loop.
 
-import { NOTES, NATURAL_NOTES, MAX_FRET, STRINGS, noteAt, distractors, weightedPick } from '../data/notes.js';
+import { NOTES, NATURAL_NOTES, MAX_FRET, STRINGS, noteAt, distractors, shuffle } from '../data/notes.js';
 import { createFretboard } from '../components/fretboard.js';
 import { getSettings, updateSettings, recordIdentify, weightFor } from '../components/progress.js';
 import { h, $, clear } from '../util/dom.js';
@@ -18,6 +18,10 @@ let state = {
   // Session counters (reset each session).
   sessionTotal: 0,
   sessionCorrect: 0,
+  // Deck-based selection state.
+  deck: [],
+  deckSettingsKey: null,
+  lastPick: null,
 };
 
 export function mountIdentify(root) {
@@ -160,9 +164,34 @@ function bindSettingsControls(root) {
 
 function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
 
+// A stable string key representing the settings that affect the candidate pool.
+function deckSettingsKey(s) {
+  return JSON.stringify([s.includedStrings.slice().sort(), s.fromFret, s.toFret, s.naturalsOnly]);
+}
+
+// Build a weighted, shuffled deck from candidates. Higher-weight cells get more
+// slots so they surface more often within each cycle. After shuffling, the slot
+// that would immediately repeat `lastPick` is swapped away to prevent cross-cycle
+// repeats.
+function buildDeck(candidates, lastPick) {
+  const deck = [];
+  for (const { value, weight } of candidates) {
+    const slots = Math.max(1, Math.round(weight));
+    for (let i = 0; i < slots; i++) deck.push(value);
+  }
+  const out = shuffle(deck);
+  if (lastPick && out.length > 1) {
+    const lastKey = `${lastPick.stringId}-${lastPick.fret}`;
+    if (`${out[0].stringId}-${out[0].fret}` === lastKey) {
+      const swapIdx = 1 + Math.floor(Math.random() * (out.length - 1));
+      [out[0], out[swapIdx]] = [out[swapIdx], out[0]];
+    }
+  }
+  return out;
+}
+
 function pickQuestion() {
   const { includedStrings, fromFret, toFret, naturalsOnly } = state.settings;
-  // Build candidate (string, fret) pairs, filtered by naturalsOnly.
   const candidates = [];
   for (const sid of includedStrings) {
     for (let f = fromFret; f <= toFret; f++) {
@@ -172,7 +201,17 @@ function pickQuestion() {
     }
   }
   if (!candidates.length) return null;
-  return weightedPick(candidates);
+
+  const key = deckSettingsKey(state.settings);
+  // Rebuild the deck whenever settings change or the cycle is complete.
+  if (key !== state.deckSettingsKey || state.deck.length === 0) {
+    state.deck = buildDeck(candidates, state.lastPick);
+    state.deckSettingsKey = key;
+  }
+
+  const pick = state.deck.shift();
+  state.lastPick = pick;
+  return pick;
 }
 
 function nextQuestion(root) {
