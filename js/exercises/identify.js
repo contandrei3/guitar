@@ -72,8 +72,9 @@ export function mountIdentify(root) {
 
     <section class="exercise-shell">
       <div class="card">
+        <div class="rotate-hint">⟳ Rotate your phone for a better view</div>
         <div class="timer-bar"><span data-timer-fill style="width:100%"></span></div>
-        <div class="prompt" data-prompt>Click <strong>Start</strong> to begin.</div>
+        <div class="prompt" data-prompt>Tap <strong>Start</strong> to begin.</div>
         <div class="fb-wrap" id="${FB_HOST_ID}"></div>
         <div data-answer-area></div>
         <div class="feedback" data-feedback>&nbsp;</div>
@@ -240,6 +241,7 @@ function nextQuestion(root) {
     `What note is this? <span class="muted">(${stringName} string)</span>`;
 
   // Render fretboard with only the selected strings + a 'lit' marker.
+  // Compact keeps the SVG narrower so it scales better on mobile.
   state.fb = createFretboard({
     strings: state.settings.includedStrings,
     fromFret: state.settings.fromFret,
@@ -247,6 +249,7 @@ function nextQuestion(root) {
     markers: [{ string: q.stringId, fret: q.fret, state: 'lit' }],
     showOpenNotes: true,
     showFretNumbers: true,
+    compact: true,
   });
   fbHost.appendChild(state.fb.el);
 

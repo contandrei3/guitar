@@ -313,10 +313,39 @@ h3 { font-size: 1.1rem; margin-top: 1.2rem; }
 .tips { padding-left: 1.2rem; }
 .tips li { margin: .35rem 0; }
 
-/* Fretboard wrapper for horizontal scrolling on narrow screens */
+/* Fretboard wrapper — scales on mobile, scrolls if truly too narrow */
 .fb-wrap {
   overflow-x: auto;
   margin: 1rem 0;
   padding-bottom: 4px;
 }
-.fb-wrap svg { display: block; min-width: 700px; }
+.fb-wrap svg { display: block; width: 100%; height: auto; }
+
+/* Rotate hint — visible only in portrait on phones */
+.rotate-hint {
+  display: none;
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .rotate-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    background: var(--bg-sunken);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .45rem .9rem;
+    margin-bottom: .5rem;
+    font-size: .82rem;
+    color: var(--fg-muted);
+  }
+}
+
+/* Touch-friendly tweaks on small screens */
+@media (max-width: 500px) {
+  .choice { padding: .9rem .7rem; font-size: 1.15rem; }
+  .prompt { font-size: 1.05rem; }
+  .stat { font-size: 1.6rem; }
+  .stat-row { gap: 1rem; }
+  .card { padding: .85rem 1rem; }
+}
